@@ -10,11 +10,11 @@ Windows 需要升级到 **Windows 10 Version 2004 (OS Build 19041) 及以上**�
 
 1. `Win`+`R`打开“运行”窗口，输入`winver`并单击“确定”
 
-   ![image.png](assets/1794224231520-666c990b-2c0f-43c0-9fb8-79f92d8e1462.png)
+   ![run winver](assets/wsl2-run-winver.png)
 
 2. 弹出的“关于”窗口中显示了当前系统的 Version 及 OS Build，确保它大于要求版本
 
-   ![image.png](assets/1794224491824-c6fb70b3-2125-4e8d-a47e-ef761b9654f1.png)
+   ![about windows](assets/wsl2-about-windows.png)
 
 ### 1.1.2 在 BIOS 开启 Intel VT-x 或 AMD-V 虚拟化
 
@@ -24,11 +24,11 @@ Windows 需要升级到 **Windows 10 Version 2004 (OS Build 19041) 及以上**�
 
 2. 如果看到的是“简略信息”窗口，`Alt`+`D`或单击左下角“详细信息”按钮，切换为“详细信息”窗口
 
-   ![image.png](assets/1794225801411-043cdfe8-48aa-4ae0-a02a-8134a42bda7d.png)
+   ![task manager simple view](assets/wsl2-task-manager-simple-view.png)
 
 3. “详细信息”窗口中，单击顶部“性能”选项卡，默认选中左侧“CPU”设备。在右下角参数区域找到“虚拟化”标签，确保它显示“已启用”
 
-   ![image.png](assets/1794226124062-51e620e5-eaf9-4f76-8689-501b70c31d07.png)
+   ![task manager virtualization enabled](assets/wsl2-task-manager-virtualization-enabled.png)
 
 ## 1.2 直接安装 WSL2
 
@@ -303,11 +303,11 @@ ssh <wsl_user>@localhost -p <port>
 
 4. 打开 Tabby Terminal“配置和连接”设置，应识别到 SSH Config 配置
 
-   ![image.png](assets/1795103909941-8761c36a-da8e-47af-8226-42cb88f1bdb9.png)
+   ![tabby ssh config](assets/wsl2-tabby-ssh-config.png)
 
 5. 打开 Visual Studio Code 远程插件，应识别到 SSH Config 配置
 
-   ![image.png](assets/1795103652909-8ac305a7-a456-4c0d-9d8e-81785127225d.png)
+   ![vscode ssh config](assets/wsl2-vscode-ssh-config.png)
 
 ## 3.4 开机自启 WSL 实例
 
@@ -317,23 +317,23 @@ ssh <wsl_user>@localhost -p <port>
 
 1. `Win`+`R`打开“运行”窗口，输入`taskschd.msc`并单击“确定”
 
-   ![image.png](assets/1795105938080-fcf88583-f95a-4d55-861f-d3453c55282f.png)
+   ![run taskschd](assets/wsl2-run-taskschd.png)
 
 2. 弹出的“任务计划程序”窗口中，单击右侧“操作”栏下的“创建任务”
 
-   ![image.png](assets/1795106220411-d19fb246-3107-49a4-9f0c-1a29313cd697.png)
+   ![task scheduler create task](assets/wsl2-task-scheduler-create-task.png)
 
 3. 弹出的“创建任务”窗口中，在默认“常规”选项卡下填写任务名称，并勾选“不管用户是否登录都要运行”和“使用最高权限运行”
 
-   ![image.png](assets/1795106653172-b236c7ca-5532-4a2d-9981-445318f34b67.png)
+   ![task scheduler general tab](assets/wsl2-task-scheduler-general-tab.png)
 
 4. 切换到“触发器”选项卡，单击“新建”
 
-   ![image.png](assets/1795107004768-f17358da-b931-48a5-b324-222108e856f3.png)
+   ![task scheduler trigger tab](assets/wsl2-task-scheduler-trigger-tab.png)
 
 5. 弹出的“新建触发器”窗口中，“开始任务”选择“启动时”，单击“确定”
 
-   ![image.png](assets/1795107095689-8b7ce0ad-a719-4095-b3a2-ade6e106c857.png)
+   ![task scheduler new trigger](assets/wsl2-task-scheduler-new-trigger.png)
 
 6. 切换到“操作”选项卡，同样单击“新建”
 
@@ -342,11 +342,11 @@ ssh <wsl_user>@localhost -p <port>
    - 程序或脚本：`C:\Windows\System32\wsl.exe`
    - 添加参数：`-d Ubuntu --exec sleep infinity`
 
-   ![image.png](assets/1795107892233-d4c24284-c955-47d4-874f-08c01558f40d.png)
+   ![task scheduler new action](assets/wsl2-task-scheduler-new-action.png)
 
 8. 切换到“条件”选项卡，取消勾选“只有在计算机使用交流电源时才启动此任务”
 
-   ![image.png](assets/1795108562146-98f6a2ea-84b9-4b3a-96a8-256b128ba0f5.png)
+   ![task scheduler conditions tab](assets/wsl2-task-scheduler-conditions-tab.png)
 
 9. 切换到“设置”选项卡，进行以下配置，最后点“确定”：
 
@@ -354,11 +354,11 @@ ssh <wsl_user>@localhost -p <port>
    - 勾选“如果任务失败，按以下频率重新启动”，并按需配置重启频率和次数
    - **取消勾选“如果任务运行时间超过以下时间，停止任务”**
 
-   ![image.png](assets/1795110184176-5658e8f3-f94b-41a2-98eb-637f5590a4d0.png)
+   ![task scheduler settings tab](assets/wsl2-task-scheduler-settings-tab.png)
 
 10. 弹出的“任务计划程序”窗口中，输入 Windows 密码，单击“确定”完成配置
 
-    ![image.png](assets/1795109280938-70755479-82dc-4d23-be1a-9d5e4defb039.png)
+    ![task scheduler password prompt](assets/wsl2-task-scheduler-password-prompt.png)
 
 11. 重启计算机后，执行`wsl -l -v`命令，STATE 应显示 Running
 
