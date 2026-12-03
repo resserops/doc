@@ -235,7 +235,7 @@ Windows 需要升级到 **Windows 10 Version 2004 (OS Build 19041) 及以上**�
 
 ## 3.2 配置 SSH 免密
 
-1. 回到 Windows 宿主机，在 PowerShell 中生成密钥对**（若已有密钥对，跳过此步骤）**​
+1. 回到 Windows 宿主机，在 PowerShell 中生成密钥对（若已有密钥对，跳过此步骤）**​
 
    ```powershell
    ssh-keygen -t ed25519
@@ -364,6 +364,49 @@ ssh <wsl_user>@localhost -p <port>
 
 # 4 将 WSL 迁移到其它磁盘
 
-WSL 子系统默认部署在`C:`盘，若磁盘空间紧张，按以下步骤将指定子系统迁移到其它磁盘
+WSL 子系统默认部署在`C:`盘。若磁盘空间不足，按以下步骤将指定子系统迁移到其它磁盘：
 
-1.
+1. 打开 PowerShell 终端，停止正在运行的 WSL 实例
+
+   ```powershell
+   wsl -t Ubuntu
+   ```
+
+2. 将 WSL 镜像 tar 包导出到目标磁盘（以`F:`盘为例）
+
+   ```PowerShell
+   wsl --export Ubuntu "F:\wsl_ubuntu.tar"
+   ```
+
+3. 注销部署在`C:`盘的 WSL
+
+   ```PowerShell
+   wsl --unregister Ubuntu
+   ```
+
+4. 导入 WSL 镜像到安装目录
+
+   ```PowerShell
+   New-Item -Path "F:\WSL\Ubuntu" -ItemType Directory
+   wsl --import Ubuntu "F:\WSL\Ubuntu" "F:\wsl_ubuntu.tar"
+   ```
+
+5. 删除残留的 WSL 镜像 tar 包
+
+   ```PowerShell
+   Remove-Item -Path "F:\wsl_ubuntu.tar"
+   ```
+
+6. 查看 WSL 镜像部署路径
+
+   ```PowerShell
+   Get-ItemProperty -Path HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss\*\ -Name DistributionName,BasePath | Select-Object DistributionName, BasePath | Format-Table -AutoSize
+   ```
+
+   WSL 已迁移到`F:`盘指定目录
+
+   ```
+   DistributionName BasePath
+   ---------------- --------
+   Ubuntu           F:\WSL\Ubuntu
+   ```
