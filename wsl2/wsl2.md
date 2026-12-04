@@ -364,7 +364,7 @@ ssh <wsl_user>@localhost -p <port>
 
 # 4 将 WSL 迁移到其它磁盘
 
-WSL 子系统默认部署在`C:`盘。若磁盘空间不足，按以下步骤将指定子系统迁移到其它磁盘：
+WSL 子系统默认部署在`C:`盘。磁盘空间不足时，按以下步骤将指定子系统迁移到其它磁盘：
 
 1. 打开 PowerShell 终端，停止正在运行的 WSL 实例
 
@@ -378,7 +378,7 @@ WSL 子系统默认部署在`C:`盘。若磁盘空间不足，按以下步骤将
    wsl --export Ubuntu "F:\wsl_ubuntu.tar"
    ```
 
-3. 注销部署在`C:`盘的 WSL
+3. 注销部署在`C:`盘的 WSL 子系统
 
    ```PowerShell
    wsl --unregister Ubuntu
@@ -391,13 +391,7 @@ WSL 子系统默认部署在`C:`盘。若磁盘空间不足，按以下步骤将
    wsl --import Ubuntu "F:\WSL\Ubuntu" "F:\wsl_ubuntu.tar"
    ```
 
-5. 删除残留的 WSL 镜像 tar 包
-
-   ```PowerShell
-   Remove-Item -Path "F:\wsl_ubuntu.tar"
-   ```
-
-6. 查看 WSL 镜像部署路径
+5. 查看 WSL 子系统部署路径
 
    ```PowerShell
    Get-ItemProperty -Path HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss\*\ -Name DistributionName,BasePath | Select-Object DistributionName, BasePath | Format-Table -AutoSize
@@ -409,4 +403,10 @@ WSL 子系统默认部署在`C:`盘。若磁盘空间不足，按以下步骤将
    DistributionName BasePath
    ---------------- --------
    Ubuntu           F:\WSL\Ubuntu
+   ```
+
+6. 删除残留的 WSL 镜像 tar 包
+
+   ```PowerShell
+   Remove-Item -Path "F:\wsl_ubuntu.tar"
    ```
